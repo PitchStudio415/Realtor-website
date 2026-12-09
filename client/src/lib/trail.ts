@@ -213,6 +213,13 @@ export interface Review {
 export const REVIEWS: Review[] = [
   {
     quote:
+      "Muzamil is a trusted, proactive advisor whose market expertise guided us seamlessly from bidding to closing. Extremely responsive and communicative daily, he went above and beyond with our lender and title company. We can’t recommend him highly enough!",
+    short: "A trusted, proactive advisor whose market expertise guided us seamlessly from bidding to closing.",
+    name: "Dominic T.",
+    meta: "Berkeley, December 2026",
+  },
+  {
+    quote:
       "Muzamil did an outstanding job getting us the home of our dreams. He was able to negotiate a price that saved us from a bidding war which saved us thousands.",
     short: "He was able to negotiate a price that saved us from a bidding war, which saved us thousands.",
     name: "Karen & Dave",

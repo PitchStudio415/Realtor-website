@@ -610,3 +610,21 @@ footer.tm .links{display:flex;gap:22px;flex-wrap:wrap}
 .tm .dis-list li::before{content:"";position:absolute;left:4px;top:21px;width:12px;height:7px;border-left:2.5px solid var(--trail);border-bottom:2.5px solid var(--trail);transform:rotate(-45deg)}
 .tm .gtk p{margin-top:8px;font-size:18px;color:var(--ink)}
 @media (max-width:860px){.tm .dis-list{grid-template-columns:1fr}}
+
+/* Rotating review slider on the home page (Dec 2026). One card in focus, the
+   next peeking in from the right; the track slides left every 10 seconds. */
+.tm .rslide{--card:62%;--gap:28px}
+.tm .rslide-view{overflow:hidden;margin-right:-32px;padding:6px 0 10px}
+.tm .rslide-track{display:flex;gap:var(--gap);transform:translateX(calc(var(--i) * -1 * (var(--card) + var(--gap))));transition:transform .9s cubic-bezier(.65,0,.35,1)}
+.tm .rslide-card{flex:0 0 var(--card);margin:0;background:#fff;border:1px solid var(--line);border-radius:var(--tr-radius);padding:40px 44px;opacity:.42;transform:scale(.96);transform-origin:left center;transition:opacity .9s,transform .9s cubic-bezier(.65,0,.35,1),box-shadow .9s;cursor:pointer}
+.tm .rslide-card.on{opacity:1;transform:none;box-shadow:0 18px 40px -24px rgba(28,42,36,.35);cursor:default}
+.tm .rslide-card .stars{display:flex;gap:4px}
+.tm .rslide-card .stars svg{width:19px;height:19px}
+.tm .rslide-card blockquote{font-size:clamp(20px,1.9vw,25px);line-height:1.45;letter-spacing:-.012em;font-weight:600;margin-top:20px;text-wrap:pretty}
+.tm .rslide-card figcaption{margin-top:22px;font-weight:800;font-size:16px}
+.tm .rslide-card figcaption span{font-weight:400;color:var(--ink-2)}
+.tm .rslide-dots{display:flex;gap:10px;margin-top:22px}
+.tm .rslide-dots button{width:10px;height:10px;border-radius:999px;border:0;padding:0;background:var(--line);cursor:pointer;transition:width .4s,background .4s}
+.tm .rslide-dots button.on{width:28px;background:var(--trail)}
+@media (max-width:860px){.tm .rslide{--card:86%;--gap:14px}.tm .rslide-view{margin-right:-20px}.tm .rslide-card{padding:28px 26px}.tm .rslide-card blockquote{font-size:18px}}
+@media (prefers-reduced-motion:reduce){.tm .rslide-track,.tm .rslide-card{transition:none}}

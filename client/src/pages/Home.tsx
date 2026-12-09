@@ -7,9 +7,9 @@ import {
   ElevationProfile,
   CityHoverProvider,
   Ways,
-  Stars,
   CloseBand,
   PtkCallout, MoCallout, Compare, Rows, Arrow } from "@/components/trail/Parts";
+import { ReviewSlider } from "@/components/trail/ReviewSlider";
 import { REVIEWS, START_HERE, BUYER_COMPARE } from "@/lib/trail";
 import { getBlogPostBySlug } from "@/lib/content";
 import { ptkPhaseCounts } from "@/lib/ptk";
@@ -108,17 +108,9 @@ export default function Home() {
       </section>
 
       <section className="s">
-        <div className="w review">
-          {REVIEWS.slice(0, 2).map((r) => (
-            <div key={r.name}>
-              <Stars />
-              <blockquote>&ldquo;{r.short}&rdquo;</blockquote>
-              <cite>
-                {r.name}, {r.meta.replace(/, \w+ \d{4}$/, "")}
-              </cite>
-            </div>
-          ))}
-          <p style={{ gridColumn: "1/-1", marginTop: 8 }}>
+        <div className="w">
+          <ReviewSlider reviews={REVIEWS} />
+          <p style={{ marginTop: 20 }}>
             <Link href="/about#reviews" style={{ fontWeight: 800 }}>
               Read all reviews <Arrow />
             </Link>{" "}
